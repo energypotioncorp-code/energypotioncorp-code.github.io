@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Orbit Sweeper — 우주 벽돌깨기</title>
+<meta name="description" content="청소 로봇 스위피와 우주 쓰레기를 깨는 벽돌깨기. 100 스테이지, 그 뒤로는 끝없이. 무료, 인앱 결제 없음.">
+
+<meta property="og:title" content="Orbit Sweeper">
+<meta property="og:description" content="우주 쓰레기 치우기가 따분하던 청소 로봇 스위피, 청소를 놀이로 바꿨습니다.">
+<meta property="og:image" content="https://energypotioncorp-code.github.io/assets/og/orbit-sweeper.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://energypotioncorp-code.github.io/orbit-sweeper.html">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Runs before anything else on the page: the language has to be known before the
+     first paint, and the picture at the top should start downloading now rather than
+     after the stylesheet. Order matches ECHO_LANG > es.lang > handset in the game. -->
+<script>
+(function(){var L=['en','ko','ja'],p=new URLSearchParams(location.search).get('lang'),s=null,n=(navigator.language||'en').slice(0,2),l;
+try{s=localStorage.getItem('ep.lang')}catch(e){}
+l=L.indexOf(p)>=0?p:L.indexOf(s)>=0?s:L.indexOf(n)>=0?n:'en';
+document.documentElement.lang=l;window.EP_LANG=l;window.EP_HERO='assets/shots/orbit-sweeper-'+(l==='ja'?'ja':'en')+'-1.jpg';
+var k=document.createElement('link');k.rel='preload';k.as='image';k.href=window.EP_HERO;k.fetchPriority='high';document.head.appendChild(k);})();
+</script>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Not render-blocking: a font on another host must never hold up the first paint. -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/data.js"></script>
+<script defer src="assets/shots.js"></script>
+<script defer src="assets/site.js"></script>
+</head>
+
+<!-- data-app is what tells site.js which entry in data.js this page is. Copy
+     this file per game, change that one attribute and the four meta tags. -->
+<body data-app="orbit-sweeper">
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="./"><img src="assets/mark.png" width="94" height="36" alt="Energy Potion"></a>
+    <nav>
+      <a href="./#games" data-ui="allGames">All games</a>
+      <span data-lang></span>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- 1 — the hero. One screen, one job: say what it is and give the button.
+          Nothing between the headline and the store link. -->
+  <div class="hero">
+    <div class="eyebrow" data-app-tag></div>
+    <h1>Orbit Sweeper</h1>
+    <p class="lead" data-app-line></p>
+    <div class="stores" data-app-stores></div>
+
+    <!-- 2 — the proof, immediately under the button. In the HTML rather than the
+         script so it starts with the page. When there is a clip, swap the img for
+         <video autoplay muted loop playsinline>, under 2 MB. -->
+    <div class="media">
+      <img id="hero-shot" data-slug="orbit-sweeper" width="386" height="840" alt="Orbit Sweeper" fetchpriority="high" decoding="async">
+      <script>document.getElementById('hero-shot').src=window.EP_HERO</script>
+    </div>
+  </div>
+
+  <!-- 3 — the rule, in three lines. Not features: the thing that makes the
+          board interesting. This is what gets quoted in a community thread. -->
+  <section>
+    <h2 data-ui="howItWorks">How it works</h2>
+    <ul class="points" data-app-points></ul>
+  </section>
+
+  <!-- 4 — screens. Horizontal scroll on a phone, no lightbox, no carousel JS. -->
+  <section>
+    <h2 data-ui="shots">Screens</h2>
+    <div class="shots" data-app-shots></div>
+  </section>
+
+  <!-- 5 — the questions a community reader actually asks before installing,
+          answered before they have to ask. Refusing to hide the ad model here
+          is worth more than it costs. -->
+  <section>
+    <h2 data-ui="facts">The details</h2>
+    <!-- Rows come from data.js. The two that are true of every game — free,
+         and the ad length — are added by the renderer so they read the same on
+         all six pages. -->
+    <table class="facts" data-app-facts></table>
+  </section>
+
+  <!-- 6 — OPTIONAL and worth more than it looks in KR/JP communities: a short
+          "how it was made" note, in the developer's own voice, linked out to
+          the post you are advertising from. A page that is only an ad reads as
+          an ad; a page attached to a dev log reads as a person. -->
+  <!-- Unhide once the note is written. Both critics called an
+       unwritten section worse than an absent one, and this would have
+       shipped with the word TODO on it. -->
+  <section hidden>
+    <h2>개발 노트</h2>
+    <p style="color:var(--ink-dim);max-width:60ch;margin:0">
+      TODO — two or three sentences, first person, plus a link to the fuller
+      post. What made this one worth making, in the developer's own voice.
+    </p>
+  </section>
+
+  <!-- 7 — the button again, at the bottom, for the reader who scrolled. -->
+  <section style="text-align:center">
+    <div class="stores" data-app-stores-foot></div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© Energy Potion</span>
+    <a href="./#games" data-ui="allGames">All games</a>
+    <a href="#" data-privacy data-ui="privacy">Privacy</a>
+    <a href="#" data-support data-ui="support">Support</a>
+  </div>
+</footer>
+
+<!-- the bar that appears once the hero's buttons have scrolled off -->
+<div class="sticky" data-sticky>
+  <div class="wrap"><div class="stores" data-app-stores-foot></div></div>
+</div>
+
+</body>
+</html>

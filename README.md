@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| `index.html` | **광고가 도착하는 곳.** 게임 여섯 개가 각각 한 블록씩, 블록마다 자기 스토어 버튼을 답니다 |
-| `<게임>.html` | 게임 한 개짜리 랜딩 여섯 장. 커뮤니티 글이 **한 게임 얘기일 때**만 이쪽으로 |
+| `index.html` | **광고가 도착하는 곳.** 게임 일곱 개가 각각 한 블록씩, 블록마다 자기 스토어 버튼을 답니다 |
+| `<게임>.html` | 게임 한 개짜리 랜딩 일곱 장. 커뮤니티 글이 **한 게임 얘기일 때**만 이쪽으로 |
 | `assets/data.js` | 게임별 이름·한 줄 소개·포인트·상세 표·스토어 링크가 사는 유일한 곳. **배열 순서가 페이지 순서입니다** |
 | `tools/make_shots.py` | 스크린샷·아이콘·`assets/shots.js` 를 스토어 기준으로 다시 만듭니다 |
 | `tools/make_og.py` | 링크 카드 일곱 장을 다시 만듭니다 |
@@ -39,7 +39,8 @@ Gemini 와 ChatGPT 에 같은 질문을 각각 던졌고 둘 다 중립 다크�
 입니다.
 
 지금 큰 블록은 **CatchCatch · Echo Step · Prism Dash · Skydiver ·
-Invader Z · Space Fighter** 여섯 개입니다. 이 구성과 순서는 `data.js` 배열이
+Invader Z · Space Fighter · Orbit Sweeper** 일곱 개입니다(Orbit Sweeper 는
+출시된 2026-12 에 일곱 번째로 붙였습니다). 이 구성과 순서는 `data.js` 배열이
 전부입니다.
 
 ## 한 장에 여섯 개를 담을 때의 규칙

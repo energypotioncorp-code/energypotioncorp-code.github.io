@@ -257,6 +257,43 @@ const APPS = [
     ios: 'https://apps.apple.com/app/id6789585845',
   },
   {
+    // Live on both stores; App Store 1.1.0 on 2026-12-06. Apple's lookup finds it by
+    // bundle id (me.energypotion.ss) and not by id. The copy is the store listing's
+    // and ProjectA's: 100 shaped stages then endless, eight power-ups, rewarded
+    // continue only.
+    slug: 'orbit-sweeper', id: 'os', name: 'Orbit Sweeper', accent: '#ff86b3',
+    ready: true, feature: true,
+    tag:  { en: 'Brick breaker', ko: '벽돌깨기', ja: 'ブロック崩し' },
+    line: {
+      en: 'Sweepy the cleaning robot was bored of space junk, until cleaning turned into a game.',
+      ko: '우주 쓰레기 치우기가 따분하던 청소 로봇 스위피, 청소를 놀이로 바꿨습니다.',
+      ja: '宇宙ゴミの片付けに退屈していたお掃除ロボット、スウィーピー。お掃除が遊びになりました。',
+    },
+    points: [
+      { en: 'Drag the paddle, bounce the ball, smash the space junk. Each hit in a row scores more than the last.',
+        ko: '패들을 끌어 공을 튕기고 우주 쓰레기 벽돌을 깹니다. 연속으로 맞힐수록 점수가 커집니다.',
+        ja: 'パドルをドラッグしてボールを弾き、宇宙ゴミのブロックを壊します。連続で当てるほど得点が上がります。' },
+      { en: 'Eight power-ups, megaball, multiball and a sticky paddle among them, against bricks that take hits, never break or explode.',
+        ko: '메가볼, 멀티볼, 끈끈이 패들 등 파워업 8종. 단단한 벽돌, 안 깨지는 벽돌, 터지는 벽돌도 섞여 있습니다.',
+        ja: 'メガボール、マルチボール、くっつきパドルなどパワーアップ8種。硬いブロック、壊れないブロック、爆発するブロックも混ざっています。' },
+      { en: '100 stages drawn as stars, hearts, rockets and more, then it keeps going. Your score goes on the global ranking.',
+        ko: '별·하트·로켓 같은 모양의 100 스테이지, 그 뒤로는 끝없이 이어집니다. 점수는 세계 랭킹에 올라갑니다.',
+        ja: '星・ハート・ロケットなどの形の100ステージ、その先はエンドレス。スコアは世界ランキングに載ります。' },
+    ],
+    facts: [
+      { k: { en: 'Stages', ko: '스테이지', ja: 'ステージ' },
+        v: { en: '100, then endless', ko: '100개, 그 뒤로는 끝없이', ja: '100、その先はエンドレス' } },
+      { k: { en: 'Ads', ko: '광고', ja: '広告' },
+        v: { en: 'Rewarded only, to keep going after your last life. It asks first, and no is fine.',
+             ko: '목숨을 다 잃었을 때 이어하기용 보상형만. 먼저 물어보고, 거절해도 됩니다.',
+             ja: 'ライフが尽きたときのコンティニュー用の報酬型だけ。先に確認があり、断れます。' } },
+      { k: { en: 'Languages', ko: '언어', ja: '言語' },
+        v: { en: 'English / 한국어 / 日本語', ko: '한국어 / English / 日本語', ja: '日本語 / English / 한국어' } },
+    ],
+    android: 'https://play.google.com/store/apps/details?id=me.energypotion.ss',
+    ios: 'https://apps.apple.com/app/id6786327548',
+  },
+  {
     slug: 'dig-and-find', id: 'df', name: 'Dig and Find', accent: '#e0a45c',
     ready: true,
     tag:  { en: 'Turn-based puzzle', ko: '턴제 퍼즐', ja: 'ターン制パズル' },

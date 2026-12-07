@@ -10,9 +10,10 @@ Writes assets/shots/<slug>-<lang>-<n>.jpg, assets/icons/<slug>.jpg and assets/sh
 The sizes in shots.js are what let the page reserve each image's room before it has
 loaded: the lower blocks arrive later without moving anything the reader is looking at.
 
-    /usr/bin/python3 tools/make_shots.py      # the python that has Pillow
+    /usr/bin/python3 tools/make_shots.py                  # everything (the python that has Pillow)
+    /usr/bin/python3 tools/make_shots.py orbit-sweeper    # one game, the rest untouched
 """
-import io, json, pathlib, re, urllib.request
+import io, json, pathlib, re, sys, urllib.request
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -30,6 +31,9 @@ GAMES = {
     'skydiver':      {'id': 6800593167},
     'invader-z':     {'id': 1438003963, 'langs': ['en']},   # one set for every storefront
     'space-fighter': {'id': 6789585845, 'langs': ['en'], 'pick': [3, 4]},
+    # Apple's lookup answers nothing for this one by id, only by bundle id. Korean
+    # carries the English set, so Korean pages show English, as the store does.
+    'orbit-sweeper': {'bundle': 'me.energypotion.ss', 'langs': ['en', 'ja']},
 }
 
 def fetch(url):
@@ -42,23 +46,32 @@ def save(im, path):
     im.save(path, quality=82, optimize=True, progressive=True)
     return [im.width, im.height]
 
-def lookup(app_id, country):
-    d = json.loads(fetch(f'https://itunes.apple.com/lookup?id={app_id}&country={country}'))
+def lookup(cfg, country):
+    key = f"bundleId={cfg['bundle']}" if 'bundle' in cfg else f"id={cfg['id']}"
+    d = json.loads(fetch(f'https://itunes.apple.com/lookup?{key}&country={country}'))
     return d['results'][0]
 
-def main():
+def main(only):
+    """With slugs named, only those games are fetched again and every other game's
+    files and sizes stay as they are; with none, everything is rebuilt."""
     OUT.mkdir(parents=True, exist_ok=True); ICONS.mkdir(parents=True, exist_ok=True)
-    for old in OUT.glob('*.jpg'):
-        old.unlink()
     manifest = {}
+    if only:
+        old = (ROOT / 'assets/shots.js').read_text()
+        manifest = json.loads(old[old.index('{'):old.rindex('}') + 1])
+    for old in OUT.glob('*.jpg'):
+        if not only or old.name.rsplit('-', 2)[0] in only:
+            old.unlink()
     for slug, cfg in GAMES.items():
+        if only and slug not in only:
+            continue
         langs, dims = cfg.get('langs', list(LANGS)), []
         for lang in langs:
             if slug == 'catch-catch':
                 sources = [Image.open(p) for p in
                            sorted((PROJH / 'store/screenshots/ios63' / lang).glob('*.png'))]
             else:
-                urls = lookup(cfg['id'], LANGS[lang])['screenshotUrls']
+                urls = lookup(cfg, LANGS[lang])['screenshotUrls']
                 pick = cfg.get('pick', range(1, len(urls) + 1))
                 sources = [Image.open(io.BytesIO(fetch(re.sub(r'/[^/]+$', '/1600x0w.jpg', urls[i - 1]))))
                            for i in pick]
@@ -75,12 +88,13 @@ def main():
         if slug == 'catch-catch':
             icon = Image.open(PROJH / 'CatchCatch/Resources/Assets.xcassets/AppIcon.appiconset/Icon-1024.png')
         else:
-            icon = Image.open(io.BytesIO(fetch(lookup(cfg['id'], 'kr')['artworkUrl512'])))
+            icon = Image.open(io.BytesIO(fetch(lookup(cfg, 'kr')['artworkUrl512'])))
         icon.convert('RGB').resize((112, 112), Image.LANCZOS).save(ICONS / f'{slug}.jpg', quality=85, optimize=True)
         print(slug, langs, dims)
 
+    manifest = {s: manifest[s] for s in GAMES if s in manifest}   # page order
     (ROOT / 'assets/shots.js').write_text(
         '/* Written by tools/make_shots.py. Do not edit. */\nconst SHOTS = '
         + json.dumps(manifest, separators=(',', ':')) + ';\n')
 
-main()
+main(set(sys.argv[1:]))

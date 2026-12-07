@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Energy Potion — six small games, free</title>
-<meta name="description" content="Six small mobile games for iOS and Android. Two puzzles, an endless fall, and three arcade games. Free.">
+<title>Energy Potion — seven small games, free</title>
+<meta name="description" content="Seven small mobile games for iOS and Android. Two puzzles, an endless fall, and four arcade games. Free.">
 
 <!-- In a community feed the card is what people see before they see the page.
      1200x630, the best-looking game's own screen. Built by tools/make_og.py
      out of data.js and the screenshots, so a card cannot drift from its page. -->
-<meta property="og:title" content="무료 게임 6개 — 인앱 결제 없음">
+<meta property="og:title" content="무료 게임 7개 — 인앱 결제 없음">
 <meta property="og:description" content="틀린 그림 찾기, 턴제 퍼즐, 영역 확보, 낙하, 슈팅 둘. 광고는 보상형뿐, 배너도 거절할 수 없는 광고도 없습니다.">
 <meta property="og:image" content="https://energypotioncorp-code.github.io/assets/og/studio.png">
 <meta property="og:type" content="website">
@@ -60,7 +60,7 @@ var k=document.createElement('link');k.rel='preload';k.as='image';k.href=window.
 
          Careful with the second line. It said ads play only when you press them, and
          Space Fighter's stage-clear ad starts by itself after a countdown. What is true
-         of all six: rewarded only, no banners, and you can always decline. -->
+         of every game: rewarded only, no banners, and you can always decline. -->
     <h1>
       <span data-l="ko">무료 다운로드.<br>인앱 결제 0원.</span>
       <span data-l="en">Free to download.<br>No in-app purchases.</span>
@@ -73,7 +73,7 @@ var k=document.createElement('link');k.rel='preload';k.as='image';k.href=window.
     </p>
     <div class="badges">
       <span>iOS · Android</span>
-      <span data-l="ko">게임 6개</span><span data-l="en">6 games</span><span data-l="ja">ゲーム6本</span>
+      <span data-l="ko">게임 7개</span><span data-l="en">7 games</span><span data-l="ja">ゲーム7本</span>
     </div>
 
     <div class="hero-shot wide">
@@ -82,18 +82,18 @@ var k=document.createElement('link');k.rel='preload';k.as='image';k.href=window.
     </div>
   </div>
 
-  <!-- The list at a glance, before the reader commits to scrolling six blocks.
+  <!-- The list at a glance, before the reader commits to scrolling the blocks.
        Two columns, three rows — not one wrapping row, which broke 5 + 1 and
        read as a leftover. Each entry names the genre, not the sentence the
        block below will say, so it summarises rather than repeats. -->
   <nav class="summary" data-summary aria-label="Games"></nav>
 
-  <!-- the six blocks -->
+  <!-- the big blocks -->
   <div data-catalogue></div>
 
   <!-- The small row of everything not featured was here — Dig and Find and
        Space Sweeper. Taken out for now: the page is an ad, and a second list
-       under the six is a second thing to decide about. Put the section back
+       under the big blocks is a second thing to decide about. Put the section back
        and it fills itself; `renderCatalogue()` already hides it when nothing
        is unfeatured.
 
