@@ -118,7 +118,7 @@ def main():
     html = (ROOT / 'index.html').read_text()
     head, line = re.findall(r'<span data-l="ko">(.*?)</span>', html)[:2]
     # The headline keeps the page's own break. Filled to the column instead, the
-    # Korean one leaves "0원." alone on its second line.
+    # Korean one leaves its last word alone on a second line.
     card(OUT / 'studio.png', head.replace('<br>', '\n'), line, SHOTS / 'catch-catch-ko-2.jpg')
     for a in data['APPS']:
         if not a.get('feature'): continue
