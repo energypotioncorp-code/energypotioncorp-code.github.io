@@ -1,5 +1,5 @@
 {
-  "ios":     { "min_build": 9, "latest_build": 9, "latest_version": "1.2.1" },
-  "android": { "min_build": 9, "latest_build": 9, "latest_version": "1.2.1" },
+  "ios":     { "min_build": 15, "latest_build": 15, "latest_version": "1.3.0" },
+  "android": { "min_build": 15, "latest_build": 15, "latest_version": "1.3.0" },
   "pass":    { "hearts": 10, "items": 10 }
 }
