@@ -9,6 +9,7 @@
 | `tools/make_og.py` | 링크 카드 일곱 장을 다시 만듭니다 |
 | `app-ads.txt` | AdMob 이 가져가는 파일. **지우지 말 것** — 아래 참고 |
 | `cc/update.json` | CatchCatch 앱이 읽는 권장·강제 업데이트 설정. **지우거나 값을 함부로 올리지 말 것** — 규칙은 ProjectH `docs/HANDOFF.md` §업데이트 확인 값 운영 |
+| `pz/update.json` | ProjectZ(로봇 야구) 앱이 읽는 권장·강제 업데이트 설정. 같은 규칙 — **지우거나 값을 함부로 올리지 말 것**, 규칙은 ProjectZ `docs/HANDOFF.md` "The update check's values" |
 
 ## 배경은 중립이고, 색은 게임의 것입니다
 
