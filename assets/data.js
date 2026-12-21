@@ -294,6 +294,54 @@ const APPS = [
     ios: 'https://apps.apple.com/app/id6786327548',
   },
   {
+    // Live on Google Play 2026-12-21 (Play answers 200). The App Store build was sent
+    // for review 2026-12-13 and is released by hand; until Apple's lookup finds it,
+    // `ios` stays null and the button reads "Not out yet". Once it is live, put
+    // https://apps.apple.com/app/id6824973949 back. The copy is the store
+    // listing's (ProjectZ store/copy.json) and ProjectZ's HANDOFF. The next build adds
+    // a purchase that removes ads, so its price row says nothing about purchases.
+    slug: 'robot-baseball', id: 'pz', name: 'Robot Baseball', accent: '#ff6b5a',
+    ready: true, feature: true,
+    price: { en: 'Free to play.', ko: '무료로 플레이할 수 있습니다.', ja: '基本プレイ無料。' },
+    tag:  { en: 'Baseball', ko: '야구', ja: '野球' },
+    line: {
+      en: 'Swing, pitch and run with one finger, and take your robot team from the Rookie league to the World league.',
+      ko: '손가락 하나로 치고, 던지고, 달립니다. 로봇 팀을 이끌고 루키 리그에서 월드 리그까지.',
+      ja: '指一本で打って、投げて、走る。ロボットチームを率いてルーキーリーグからワールドリーグへ。',
+    },
+    points: [
+      { en: 'Hold the panel and let go as the ball comes in: letting go is the swing. To pitch, hold a band and let go.',
+        ko: '조작판을 누르고 있다가 공이 오면 손을 떼면 스윙입니다. 던질 때도 칸을 누르고 있다가 떼면 됩니다.',
+        ja: 'パネルを押さえて、ボールが来たら指を離すとスイング。投げるときもバンドを押さえて離すだけです。' },
+      { en: 'Climb six leagues for the title. Every game makes your batting, pitching and running stronger.',
+        ko: '여섯 리그를 올라가 우승을 노립니다. 경기할수록 치기, 던지기, 달리기가 강해집니다.',
+        ja: '6つのリーグを勝ち上がって優勝を目指します。試合をするたびに、打つ・投げる・走るが強くなります。' },
+      { en: 'Take on the world ranking in the Home Run Derby, or play a friendly on Easy, Normal or Hard.',
+        ko: '홈런 더비에서 세계 랭킹에 도전하거나, 쉬움·보통·어려움으로 친선 경기를 즐깁니다.',
+        ja: 'ホームランダービーで世界ランキングに挑戦したり、イージー・ノーマル・ハードで親善試合を楽しめます。' },
+    ],
+    facts: [
+      { k: { en: 'Leagues', ko: '리그', ja: 'リーグ' },
+        v: { en: 'Six: Rookie, Single-A, Double-A, Triple-A, Major and World',
+             ko: '여섯 개: 루키, 싱글A, 더블A, 트리플A, 메이저, 월드',
+             ja: '6つ: ルーキー、シングルA、ダブルA、トリプルA、メジャー、ワールド' } },
+      { k: { en: 'Modes', ko: '모드', ja: 'モード' },
+        v: { en: 'Season, friendly games and the Home Run Derby',
+             ko: '시즌 경기, 친선 경기, 홈런 더비',
+             ja: 'シーズン、親善試合、ホームランダービー' } },
+      { k: { en: 'Ads', ko: '광고', ja: '広告' },
+        v: { en: 'Rewarded only, when you want one: an extra game, a level-up or a player change. No banners.',
+             ko: '원할 때만 보는 보상형: 경기 한 번 더, 레벨 업, 선수 교체. 배너는 없습니다.',
+             ja: '見たいときだけの報酬型: もう1試合、レベルアップ、選手交代。バナーはありません。' } },
+      { k: { en: 'Sign-up', ko: '가입', ja: '登録' },
+        v: { en: 'None. Open it and play.', ko: '없습니다. 켜면 바로 시작합니다.', ja: '不要。開いてすぐ遊べます。' } },
+      { k: { en: 'Languages', ko: '언어', ja: '言語' },
+        v: { en: 'English / 한국어 / 日本語', ko: '한국어 / English / 日本語', ja: '日本語 / English / 한국어' } },
+    ],
+    android: 'https://play.google.com/store/apps/details?id=me.energypotion.pz',
+    ios: null,   // id6824973949, once it is out
+  },
+  {
     slug: 'dig-and-find', id: 'df', name: 'Dig and Find', accent: '#e0a45c',
     ready: true,
     tag:  { en: 'Turn-based puzzle', ko: '턴제 퍼즐', ja: 'ターン制パズル' },

@@ -13,12 +13,13 @@ loaded: the lower blocks arrive later without moving anything the reader is look
     /usr/bin/python3 tools/make_shots.py                  # everything (the python that has Pillow)
     /usr/bin/python3 tools/make_shots.py orbit-sweeper    # one game, the rest untouched
 """
-import io, json, pathlib, re, sys, urllib.request
+import io, json, pathlib, re, subprocess, sys, urllib.request
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT, ICONS = ROOT / 'assets/shots', ROOT / 'assets/icons'
 PROJH = ROOT.parent / 'ProjectH'
+PROJZ = ROOT.parent / 'ProjectZ'
 LANGS = {'ko': 'kr', 'ja': 'jp', 'en': 'us'}
 
 # pick: store order, 1-based. Space Fighter's first two are its opening crawl —
@@ -34,7 +35,19 @@ GAMES = {
     # Apple's lookup answers nothing for this one by id, only by bundle id. Korean
     # carries the English set, so Korean pages show English, as the store does.
     'orbit-sweeper': {'bundle': 'me.energypotion.ss', 'langs': ['en', 'ja']},
+    # Not public on either store when added (2026-12-21: sent for review 12-13, both
+    # released by hand). Taken from ProjectZ's main as committed, not its working tree:
+    # that is the set the consoles hold, and the checkout may be on another branch.
+    'robot-baseball': {'git': (PROJZ, 'origin/main')},
 }
+
+def git_png(repo, ref, path):
+    return Image.open(io.BytesIO(subprocess.run(
+        ['git', '-C', str(repo), 'show', f'{ref}:{path}'], capture_output=True, check=True).stdout))
+
+def git_ls(repo, ref, path):
+    return sorted(subprocess.run(['git', '-C', str(repo), 'ls-tree', '--name-only', ref, path + '/'],
+                                 capture_output=True, text=True, check=True).stdout.split())
 
 def fetch(url):
     return urllib.request.urlopen(url, timeout=40).read()
@@ -70,6 +83,9 @@ def main(only):
             if slug == 'catch-catch':
                 sources = [Image.open(p) for p in
                            sorted((PROJH / 'store/screenshots/ios63' / lang).glob('*.png'))]
+            elif 'git' in cfg:
+                sources = [git_png(*cfg['git'], p) for p in
+                           git_ls(*cfg['git'], f'store/screenshots/ios63/{lang}') if p.endswith('.png')]
             else:
                 urls = lookup(cfg, LANGS[lang])['screenshotUrls']
                 pick = cfg.get('pick', range(1, len(urls) + 1))
@@ -87,6 +103,8 @@ def main(only):
 
         if slug == 'catch-catch':
             icon = Image.open(PROJH / 'CatchCatch/Resources/Assets.xcassets/AppIcon.appiconset/Icon-1024.png')
+        elif 'git' in cfg:
+            icon = git_png(*cfg['git'], 'proj.ios_mac/ios/Images.xcassets/AppIcon.appiconset/Icon-1024.png')
         else:
             icon = Image.open(io.BytesIO(fetch(lookup(cfg, 'kr')['artworkUrl512'])))
         icon.convert('RGB').resize((112, 112), Image.LANCZOS).save(ICONS / f'{slug}.jpg', quality=85, optimize=True)

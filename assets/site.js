@@ -256,6 +256,8 @@ function renderApp(slug) {
   // purpose — under 30 seconds is a console setting (high-engagement formats
   // only) and what actually serves is the network's call, so "always under
   // 30 s" is a promise this page cannot keep.
+  // A game that sells something (or is about to) says its own price in data.js
+  // (`price`), and only the words of this row change.
   const COMMON_TOP = {
     k: { en: 'Price', ko: '가격', ja: '価格' },
     v: { en: 'Free. No in-app purchases.',
@@ -269,7 +271,7 @@ function renderApp(slug) {
          ja: 'エンゲージメントの高い形式に設定しているため、通常は 30 秒未満です。' },
   };
   const rows = (app.facts && app.facts.length)
-    ? [COMMON_TOP, ...app.facts, COMMON_END] : [];
+    ? [app.price ? { k: COMMON_TOP.k, v: app.price } : COMMON_TOP, ...app.facts, COMMON_END] : [];
   const facts = rows.map((row) =>
     `<tr><td>${t(row.k)}</td><td>${t(row.v)}</td></tr>`).join('');
   // The screens strip: everything the game has but the picture already at the top.

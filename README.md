@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| `index.html` | **광고가 도착하는 곳.** 게임 일곱 개가 각각 한 블록씩, 블록마다 자기 스토어 버튼을 답니다 |
-| `<게임>.html` | 게임 한 개짜리 랜딩 일곱 장. 커뮤니티 글이 **한 게임 얘기일 때**만 이쪽으로 |
+| `index.html` | **광고가 도착하는 곳.** 게임 여덟 개가 각각 한 블록씩, 블록마다 자기 스토어 버튼을 답니다 |
+| `<게임>.html` | 게임 한 개짜리 랜딩 여덟 장. 커뮤니티 글이 **한 게임 얘기일 때**만 이쪽으로 |
 | `assets/data.js` | 게임별 이름·한 줄 소개·포인트·상세 표·스토어 링크가 사는 유일한 곳. **배열 순서가 페이지 순서입니다** |
 | `tools/make_shots.py` | 스크린샷·아이콘·`assets/shots.js` 를 스토어 기준으로 다시 만듭니다 |
-| `tools/make_og.py` | 링크 카드 일곱 장을 다시 만듭니다 |
+| `tools/make_og.py` | 링크 카드 여덟 장을 다시 만듭니다 |
 | `app-ads.txt` | AdMob 이 가져가는 파일. **지우지 말 것** — 아래 참고 |
 | `cc/update.json` | CatchCatch 앱이 읽는 권장·강제 업데이트 설정. **지우거나 값을 함부로 올리지 말 것** — 규칙은 ProjectH `docs/HANDOFF.md` §업데이트 확인 값 운영 |
 | `pz/update.json` | ProjectZ(로봇 야구) 앱이 읽는 권장·강제 업데이트 설정. 같은 규칙 — **지우거나 값을 함부로 올리지 말 것**, 규칙은 ProjectZ `docs/HANDOFF.md` "The update check's values" |
@@ -40,8 +40,12 @@ Gemini 와 ChatGPT 에 같은 질문을 각각 던졌고 둘 다 중립 다크�
 입니다.
 
 지금 큰 블록은 **CatchCatch · Echo Step · Prism Dash · Skydiver ·
-Invader Z · Space Fighter · Orbit Sweeper** 일곱 개입니다(Orbit Sweeper 는
-출시된 2026-12 에 일곱 번째로 붙였습니다). 이 구성과 순서는 `data.js` 배열이
+Invader Z · Space Fighter · Orbit Sweeper · Robot Baseball** 여덟 개입니다(Orbit Sweeper 는
+출시된 2026-12 에 일곱 번째로, Robot Baseball(로봇 프로야구, ProjectZ)은 2026-12-21 여덟 번째로
+붙였습니다. Google Play 는 그날 공개됐고, App Store 는 수동 출시 대기라 `ios: null` 로 두어
+버튼이 "출시 준비 중" 입니다 — **iOS 가 공개되면 `id6824973949` 링크를 다시 넣습니다**).
+Robot Baseball 은 다음 빌드에 광고 제거 결제가 들어가서, 가격 줄을 공통 줄 대신 `data.js` 의
+`price` 로 따로 씁니다("무료로 플레이" — 결제 유무를 말하지 않음). 이 구성과 순서는 `data.js` 배열이
 전부입니다.
 
 ## 한 장에 여섯 개를 담을 때의 규칙
